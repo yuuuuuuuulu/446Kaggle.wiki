@@ -9,6 +9,7 @@
     1. [Formula Scheduler](Formula-Scheduler)
     2. [Parser and Decomposer](Parser-and-Decomposer)
     3. [Collective Query Plan](Collective-Query-Plan)
+        1. [Operator](Operator)
     4. [Formula Optimizer](Formula-Optimizer)
     5. [Execution Algorithm](Execution-Algorithm)
     6. [Data Manager](Formula-Evaluation)
