@@ -8,7 +8,7 @@
 
 ### File List
 
-List all files in the current component.
+Parser.go, decomposer.go, formula.go.
 
 ### Dependencies
 

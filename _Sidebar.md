@@ -1,16 +1,16 @@
 # User Guide
-1. [[Home]]
-2. [Setup Instructions](Setup-Instructions)
-3. [User Guide](Basic-Usage)
-4. [System Overview](System-Overview)
-5. Frontend Components
-    1. [Credential Manager](Credential-Manager)
+1. [[Home(Yu)]]
+2. [Setup Instructions(Kunping)](Setup-Instructions)
+3. [User Guide(Kunping)](Basic-Usage)
+4. [System Overview(Yu)](System-Overview)
+5. Frontend Components(Zhenyu)
+    1. [Credential Manager(Zhenyu)](Credential-Manager)
 6. Backend Components
-    1. [Formula Scheduler](Formula-Scheduler)
-    2. [Parser and Decomposer](Parser-and-Decomposer)
-    3. [Collective Query Plan](Collective-Query-Plan)
-        1. [Operator](Operator)
-    4. [Formula Optimizer](Formula-Optimizer)
-    5. [Execution Algorithm](Execution-Algorithm)
-    6. [Data Manager](Formula-Evaluation)
-    7. [Middleend Overview](Middleend-Overview)
+    1. [Formula Scheduler(Zhenyu)](Formula-Scheduler)
+    2. [Parser and Decomposer(James)](Parser-and-Decomposer)
+    3. [Collective Query Plan(Yunqian)](Collective-Query-Plan)
+        1. [Operator(Kunping)](Operator)
+    4. [Formula Optimizer(Yunqian)](Formula-Optimizer)
+    5. [Execution Algorithm(Yu)](Execution-Algorithm)
+    6. [Data Manager(James)](Data-Manager)
+    7. [Swig Interface(James)](Swig-Interface)

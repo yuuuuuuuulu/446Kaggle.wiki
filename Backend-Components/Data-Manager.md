@@ -1,3 +1,4 @@
+
 ## Introduction
 
 ~ 100 words
@@ -9,6 +10,8 @@
 ### File List
 
 List all files in the current component.
+
+cpp/include/data_manager
 
 ### Dependencies
 

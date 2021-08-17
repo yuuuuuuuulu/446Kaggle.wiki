@@ -10,6 +10,8 @@
 
 List all files in the current component.
 
+cpp/include/optimization
+
 ### Dependencies
 
 Describe how the current component interacts with others.

@@ -10,6 +10,9 @@
 
 List all files in the current component.
 
+pkg/transfer
+cpp/include/swig_interface
+
 ### Dependencies
 
 Describe how the current component interacts with others.
