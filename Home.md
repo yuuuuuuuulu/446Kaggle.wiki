@@ -48,4 +48,4 @@ Use the user guide on the side to learn more about setup instructions, architect
 
 [zksite]: https://www.zkoss.org/product/zkspreadsheet
 [postgressite]: https://www.postgresql.org/
-[siteinfo]: http://kite.cs.illinois.edu:8080
+[siteinfo]: http://www.dataspread.io:3002/
