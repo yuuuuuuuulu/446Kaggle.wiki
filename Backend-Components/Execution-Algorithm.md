@@ -1,10 +1,21 @@
 ## Introduction
 
-~ 100 words
+**Evaluator** provides a list of algorithms for [**CollectiveQueryPlan**](Collective-Query-Plan) to evaluate groupers. 
+A grouper is a node resolving the computation of a set of nodes in the collective query plan.
+It is the mechanism in our framework to utilize shared computation and execute them efficiently and jointly.
+While [**CollectiveQueryPlan**](Collective-Query-Plan) focuses on handling the massive graph structure and the complicated dependencies between spreadsheet formulae to form groupers,
+**Evaluator** focuses on abstracted problems of how to evaluate a set of primitives of the same type most efficiently without worrying about their dependencies and relationships.
 
 ## Description
 
-~ 300 words
+**Evaluator** consists of a set of **Algorithm**s(``cpp/include/evaluation/algorithm/algorithm.h``).
+Each **Algorithm** defines the format of its input data, the implmentation of the evaluation algorithm, and the cost model.
+
+**Algorithm**s can be futher divided into two categories: **AggregateAlgorithm** (``cpp/include/evaluation/algorithm/aggregate_algorithm.h``) and **FilterAlgorithm** (``cpp/include/evaluation/algorithm/filter_algorithm.h``).
+* **AggregateAlgorithm** is the base class for all the execution algorithms of ``primitives::GroupAggregate``.
+It has an input adaptor, **GroupAggregateAdaptor**, which responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **AggregateAlgorithm**.
+* **FilterAlgorithm** is the base class for all the execution algorithms of ``primitives::GroupFilter``.
+It has an input adaptor, **GroupFilterAdaptor**, which responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **FilterAlgorithm**.
 
 ### File List
 
@@ -22,7 +33,10 @@ cpp/include/evaluation/algorithm/union_find_aggregate.h
 
 ### Dependencies
 
-Describe how the current component interacts with others.
+**Evaluator** interacts with only [**CollectiveQueryPlan**](Collective-Query-Plan).
+**Algorithm**s in **Evaluator** are called by ``graph::Primitive::Evaluate()`` method in [**CollectiveQueryPlan**](Collective-Query-Plan).
+To evaluate a grouper, ``graph::Primitive::Evaluate()`` is responsible for preparing input data and select a proper **Algorithm**.
+And **Algorithm** do the job of computation.
 
 ## Limitation and Improvement
 
