@@ -22,7 +22,7 @@ Finally, The results after evaluation will be collected from [**DataManager**](D
 * [**Parser**](Parser-and-Decomposer): Transform a set of formulae presented as strings into an abstract syntax tree. Then further decompose the tree into a graph of _primitives_(building blocks to white box spreadsheet formulae) which we called a _collective query plan_.
 * [**CollectiveQueryPlan**](Collective-Query-Plan): A graph structure consists of primitives. Each primitive is computed by its corresponding [**Evaluator**](Execution-Algorithm). After a [**CollectiveQueryPlan**](Collective-Query-Plan) is evaluated, the results will be updated through [**DataManager**](Data-Manager).
 * [**Optimizer**](Formula-Optimizer): Manipulate and transform a [**CollectiveQueryPlan**](Collective-Query-Plan) to the one with best efficiency based on the cost model defined in [**CollectiveQueryPlan**](Collective-Query-Plan).
-* [**Evaluator**](Execution-Algorithm): Contains a list of algorithms to evaluate different primitives jointly.
+* [**Evaluator**](Execution-Algorithm): Contains a list of algorithms to evaluate primitives jointly.
 * [**DataManager**](Data-Manager): Keep and manage data in both memory and disks. 
 It provides necessary data to [**CollectiveQueryPlan**](Collective-Query-Plan) during formulae evaluation.
 Then send the updated cells/results to [**Scheduler**](Formula-Scheduler).
