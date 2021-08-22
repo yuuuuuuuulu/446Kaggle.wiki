@@ -1,7 +1,7 @@
 
 ## Overview
 
-Dataspread-workbench system can be divided into 3 parts: [front-end][dataspreadfrontend], [middle-end][dataspreadbackend], and [back-end][dataspreadbackend].
+Dataspread-workbench system can be divided into 3 parts: [**front-end**][dataspreadfrontend], [**middle-end**][dataspreadbackend], and [**back-end**][dataspreadbackend].
 
 The front-end is written in JavaScript, mainly responsible for interacting with users and converting user operations into requests.
 
