@@ -9,19 +9,38 @@ While [**CollectiveQueryPlan**](Collective-Query-Plan) focuses on handling the m
 ## Description
 
 **Evaluator** consists of a set of **Algorithm**s(``cpp/include/evaluation/algorithm/algorithm.h``).
-Each **Algorithm** defines the format of its input data, the implmentation of the evaluation algorithm, and the cost model.
+Each **Algorithm** defines the format of its input data, the implementation of the evaluation algorithm, and the cost model.
 
 **Algorithm**s can be futher divided into two categories: **AggregateAlgorithm** (``cpp/include/evaluation/algorithm/aggregate_algorithm.h``) and **FilterAlgorithm** (``cpp/include/evaluation/algorithm/filter_algorithm.h``).
 * **AggregateAlgorithm** is the base class for all the execution algorithms of ``primitives::GroupAggregate``.
-It has an input adaptor, **GroupAggregateAdaptor**, which responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **AggregateAlgorithm**.
+It has an input adaptor, **GroupAggregateAdaptor**, responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **AggregateAlgorithm**.
 
     Each **AggregateAlgorithm** takes an aggregation function, a sequence of data, as well as a set of range queries and returns the aggregation results of those range queries on the data sequence.
 
 
 * **FilterAlgorithm** is the base class for all the execution algorithms of ``primitives::GroupFilter``.
-It has an input adaptor, **GroupFilterAdaptor**, which responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **FilterAlgorithm**.
+It has an input adaptor, **GroupFilterAdaptor**,  responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **FilterAlgorithm**.
 
-    Each **FilterAlgorithm** takes a set of data in a rectangular region, a set of criteria spercifying the original single filters and returns a data sequence for each filter.
+    Each **FilterAlgorithm** takes a set of data in a rectangular region, a set of criteria specifying the original single filters, and returns a data sequence for each filter.
+
+Currently there are 3 **AggregateAlgorithm**s:
+* **BruteForceAggregate** (``cpp/include/evaluation/algorithm/brute_force_aggregate.h``) computes each aggregate independently without utilzing any shared computation.
+It is used when all other algorithms are not applicable.
+* **RunningTotalAggregate** (``cpp/include/evaluation/algorithm/running_total_aggregate.h``) computes running totals
+on the data and each aggregate is a subtraction of two running totals.
+It is used when the binary operator of Aggregate is invertible(i.e.,
+``operators::BinaryOperator::GetInverse() != nullptr``).
+* **UnionFindAggregate** (``cpp/include/evaluation/algorithm/union_find_aggregate.h``) keeps track
+of the aggregate result of each subrange with the same end in a union-find data
+structure. 
+Then moves the end, update the data structure and answer all the
+aggregates on subranges with different ends.
+Please refer to the draft of query optimization to understand how it works in details.
+It is used when the binary operator of Aggregate is _relation-like_(i.e.,
+``operators::TypelessBinaryOperator::IsRelationLike() == True``).
+
+
+And there are 3 **FilterAlgorithm**s:
 
 ### File List
 
@@ -46,8 +65,11 @@ And **Algorithm** do the job of computation.
 
 ## Limitation and Improvement
 
+1. 
+2. 
+
 Detailed descriptions for each limitation and possible improvement. Use example to illustrate when possible.
 
 ## Related Pull Requests
 
-List all the pull requests related to the current component.
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/53
