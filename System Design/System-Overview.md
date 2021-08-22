@@ -14,12 +14,13 @@ The back-end is written in C++, mainly responsible for performing intensive comp
 ![Architecture](./Images/SystemArch.png)
 
 Dataspread-workbench system can be further divided into the following components, with a relationship shown in the figure above:
-* [**d**](Formula-Scheduler): 
-* [**d**](Formula-Scheduler): 
-* [**d**](Formula-Scheduler): 
-* [**d**](Formula-Scheduler): 
-* [**d**](Formula-Scheduler): 
-* [**d**](Formula-Scheduler): 
+* **FrontEnd**: 
+* [**Scheduler**](Formula-Scheduler): 
+* [**Parser**](Parser-and-Decomposer): 
+* [**CollectiveQueryPlan**](Collective-Query-Plan): 
+* [**Optimizer**](Formula-Optimizer): 
+* [**Evaluator**](Execution-Algorithm): 
+* [**DataManager**](Data-Manager): 
 
 ## Example
 
