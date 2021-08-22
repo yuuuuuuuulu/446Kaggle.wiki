@@ -8,9 +8,17 @@
 
 ### File List
 
-List all files in the current component.
-
-cpp/include/evaluation
+```
+cpp/include/evaluation/algorithm/aggregate_algorithm.h
+cpp/include/evaluation/algorithm/algorithm.h
+cpp/include/evaluation/algorithm/brute_force_aggregate.h
+cpp/include/evaluation/algorithm/brute_force_filter.h
+cpp/include/evaluation/algorithm/filter_algorithm.h
+cpp/include/evaluation/algorithm/running_total_aggregate.h
+cpp/include/evaluation/algorithm/sorted_by_hash_filter.h
+cpp/include/evaluation/algorithm/sorted_filter.h
+cpp/include/evaluation/algorithm/union_find_aggregate.h
+```
 
 ### Dependencies
 
