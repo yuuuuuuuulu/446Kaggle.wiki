@@ -80,12 +80,30 @@ And **Algorithm** do the job of computation.
 
 1. Currently **SortedByHashFilter** and **SortedFilter** supprot resovling filters on only one single column. For example, the following two formulae: 
     * ``FILTER(A1:A5, A1:A5 < 5, B1:B5 <6)``
-    * ``FILTER(A1:A5, A1:A5 < 5, B1:B5 <6)``
+    * ``FILTER(A1:A5, A1:A5 > 4, B1:B5 >3)``
 
-    can be handled 
-2. 
+    can not be handled together as they have criteria on multiple columns.
 
-Detailed descriptions for each limitation and possible improvement. Use example to illustrate when possible.
+    To overcome this limitation, algorithms in **SortedFilter** need to be upgraded to a multi-dimensional data structure like kd-tree.
+    And algorithms in **SortedByHashFilter** can be changed by updating the number of hash tables.
+    
+    Plese note that the following formulae are supported:
+    * ``FILTER(A1:A5, A1:A5 < 5, A1:A5 <6)``
+    * ``FILTER(A1:A5, A1:A5 > 4, A1:A5 >3)``
+
+2. Currently **SortedByHashFilter** and **SortedFilter** requires the input data column to be exactly the same. For example, the following two formulae: 
+    * ``FILTER(A1:A4, A1:A4 < 5)``
+    * ``FILTER(A1:A5, A1:A5 > 4)``
+
+    can not be handled together as ``A1:A4`` and ``A1:A5`` are different.
+
+    To overcome this limitation, algorithms in **SortedFilter** need to be upgraded to a multi-dimensional data structure like kd-tree.
+    And more implmentation details need to be added to **SortedByHashFilter** to handle different cases.
+
+3. Currently **SortedFilter** will reorder the original data. Thus order sensitive filter function can not be implmented by **SortedFilter**. When we directly output the result of FILTER to a range (e.g., ``B1:B5 = FILTER(A1:A5, A1:A5 < 5, A1:A5 <6)``), the filter is order senstive and the data after filtering need to be kept in the original order. However, in most of the cases, when the results of filter is passed to an Aggregate (e.g., ``B1 = SUM(FILTER(A1:A5, A1:A5 < 5, A1:A5 <6))``), the order is unimportant and **SortedFilter** can be used.
+
+To overcome this limitation,  there needs to be a new type of primitive called order-senstive filter.
+New algorithms are needed and [**Parser**](Parser-and-Decomposer) needs to distinguish order-senstive filters and normal filters during decomposition.
 
 ## Related Pull Requests
 
