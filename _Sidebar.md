@@ -2,7 +2,7 @@
 1. [[Home(Yu)]]
 2. [Setup Instructions(Kunping)](Setup-Instructions)
 3. [User Guide(Kunping)](Basic-Usage)
-4. [System Overview(Yu)](System-Overview)
+4. [System Architecture(Yu)](System-Overview)
 5. Frontend Components(Zhenyu)
     1. [Credential Manager(Zhenyu)](Credential-Manager)
 6. Backend Components
