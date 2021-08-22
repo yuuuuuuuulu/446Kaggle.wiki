@@ -81,6 +81,7 @@ And **Algorithm** do the job of computation.
 1. Currently **SortedByHashFilter** and **SortedFilter** supprot resovling filters on only one single column. For example, the following two formulae: 
     * ``FILTER(A1:A5, A1:A5 < 5, B1:B5 <6)``
     * ``FILTER(A1:A5, A1:A5 < 5, B1:B5 <6)``
+    
 can be handled 
 2. 
 
