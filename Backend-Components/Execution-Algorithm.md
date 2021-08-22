@@ -24,12 +24,15 @@ It has an input adaptor, **GroupFilterAdaptor**,  responsible for interacting wi
     Each **FilterAlgorithm** takes a set of data in a rectangular region, a set of criteria specifying the original single filters, and returns a data sequence for each filter.
 
 Currently there are 3 **AggregateAlgorithm**s:
+
 * **BruteForceAggregate** (``cpp/include/evaluation/algorithm/brute_force_aggregate.h``) computes each aggregate independently without utilzing any shared computation.
 It is used when all other algorithms are not applicable.
+
 * **RunningTotalAggregate** (``cpp/include/evaluation/algorithm/running_total_aggregate.h``) computes running totals
 on the data and each aggregate is a subtraction of two running totals.
 It is used when the binary operator of Aggregate is invertible(i.e.,
 ``operators::BinaryOperator::GetInverse() != nullptr``).
+
 * **UnionFindAggregate** (``cpp/include/evaluation/algorithm/union_find_aggregate.h``) keeps track
 of the aggregate result of each subrange with the same end in a union-find data
 structure. 
@@ -41,6 +44,16 @@ It is used when the binary operator of Aggregate is _relation-like_(i.e.,
 
 
 And there are 3 **FilterAlgorithm**s:
+
+* **BruteForceFilter** (``cpp/include/evaluation/algorithm/brute_force_filter.h``) computes each filter independently without utilzing any shared computation.
+It is used when all other algorithms are not applicable.
+
+* **SortedByHashFilter** (``cpp/include/evaluation/algorithm/sorted_by_hash_filter.h``) reorders data via a hash table so that elements with the same values will be on a continuous subrange in the new order. Then identifies the subrange for each filter and returns.
+It works only when all the filter criteria are equal criteria.
+
+* **SortedFilter** (``cpp/include/evaluation/algorithm/sorted_filter.h``) reorders data in ascending order so that elements falling in an interval will be on a continuous subrange in the new order. 
+Then the results of filters are fetched by querying the B-tree built based on the new order.
+It is used when all the filter criteria are range criteria (i.e., each criterion corresponds to a continuous subset of **R** ).
 
 ### File List
 
@@ -65,7 +78,10 @@ And **Algorithm** do the job of computation.
 
 ## Limitation and Improvement
 
-1. 
+1. Currently **SortedByHashFilter** and **SortedFilter** supprot resovling filters on only one single column. For example, the following two formulae: 
+    * ``FILTER(A1:A5, A1:A5 < 5, B1:B5 <6)``
+    * ``FILTER(A1:A5, A1:A5 < 5, B1:B5 <6)``
+can be handled 
 2. 
 
 Detailed descriptions for each limitation and possible improvement. Use example to illustrate when possible.
