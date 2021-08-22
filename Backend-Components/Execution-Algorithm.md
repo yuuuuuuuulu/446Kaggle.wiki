@@ -14,8 +14,14 @@ Each **Algorithm** defines the format of its input data, the implmentation of th
 **Algorithm**s can be futher divided into two categories: **AggregateAlgorithm** (``cpp/include/evaluation/algorithm/aggregate_algorithm.h``) and **FilterAlgorithm** (``cpp/include/evaluation/algorithm/filter_algorithm.h``).
 * **AggregateAlgorithm** is the base class for all the execution algorithms of ``primitives::GroupAggregate``.
 It has an input adaptor, **GroupAggregateAdaptor**, which responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **AggregateAlgorithm**.
+
+Each **AggregateAlgorithm** takes an aggregation function, a sequence of data, as well as a set of range queries and returns the aggregation results of those range queries on the data sequence.
+
+
 * **FilterAlgorithm** is the base class for all the execution algorithms of ``primitives::GroupFilter``.
 It has an input adaptor, **GroupFilterAdaptor**, which responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **FilterAlgorithm**.
+
+Each **FilterAlgorithm** takes a set of data in a rectangular region, a set of criteria spercifying the original single filters and returns a data sequence for each filter.
 
 ### File List
 
